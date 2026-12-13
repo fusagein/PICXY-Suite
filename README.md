@@ -27,8 +27,8 @@ A cohesive suite of **100% native Android applications** built with **Kotlin & J
 | App | Repository | Version | Download APK |
 | :--- | :--- | :--- | :--- |
 | **PICXY Recorder** | [fusagein/PICXY-Recorder](https://github.com/fusagein/PICXY-Recorder) | `v1.0.0` | [Release APK](https://github.com/fusagein/PICXY-Recorder/releases/download/v1.0.0/PICXY-Recorder-v1.0.0-release.apk) |
-| **PICXY Music** | `fusagein/PICXY-Music` | Next Up | — |
-| **PICXY Camera** | `fusagein/PICXY-Camera` | Planned | — |
+| **PICXY Music** | [fusagein/PICXY-Music](https://github.com/fusagein/PICXY-Music) | `v1.0.0` | [Release APK](https://github.com/fusagein/PICXY-Music/releases/download/v1.0.0/PICXY-Music-v1.0.0-release.apk) |
+| **PICXY Camera** | `fusagein/PICXY-Camera` | Next Up | — |
 
 ### System (`picxy-system`)
 | App | Repository | Version | Download APK |
