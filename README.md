@@ -24,13 +24,13 @@ A cohesive suite of **100% native Android applications** built with **Kotlin & J
 | **PICXY Note** | [fusagein/PICXY-Note](https://github.com/fusagein/PICXY-Note) | `v1.0.0` | [Release APK](https://github.com/fusagein/PICXY-Note/releases/download/v1.0.0/PICXY-Note-v1.0.0-release.apk) |
 
 ### Media (`picxy-media`)
-| App | Repository | Status | Download APK |
+| App | Repository | Version | Download APK |
 | :--- | :--- | :--- | :--- |
-| **PICXY Recorder** | `fusagein/PICXY-Recorder` | Next Up | — |
+| **PICXY Recorder** | [fusagein/PICXY-Recorder](https://github.com/fusagein/PICXY-Recorder) | `v1.0.0` | [Release APK](https://github.com/fusagein/PICXY-Recorder/releases/download/v1.0.0/PICXY-Recorder-v1.0.0-release.apk) |
 | **PICXY Music** | `fusagein/PICXY-Music` | Planned | — |
 | **PICXY Camera** | `fusagein/PICXY-Camera` | Planned | — |
 
 ### System (`picxy-system`)
 | App | Repository | Status | Download APK |
 | :--- | :--- | :--- | :--- |
-| **PICXY Files** | `fusagein/PICXY-Files` | Planned | — |
+| **PICXY Files** | `fusagein/PICXY-Files` | Next Up | — |
