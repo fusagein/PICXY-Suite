@@ -14,23 +14,23 @@ A cohesive suite of **100% native Android applications** built with **Kotlin & J
 ## Categorized Applications
 
 ### Utilities (`picxy-utilities`)
-| App | Repository | Status | Latest Release |
+| App | Repository | Version | Download APK |
 | :--- | :--- | :--- | :--- |
-| **PICXY Clock** | [fusagein/PICXY-Clock](https://github.com/fusagein/PICXY-Clock) | Live | [Releases](https://github.com/fusagein/PICXY-Clock/releases) |
+| **PICXY Clock** | [fusagein/PICXY-Clock](https://github.com/fusagein/PICXY-Clock) | `v1.2.0` | [Release APK](https://github.com/fusagein/PICXY-Clock/releases/download/v1.2.0/PICXY-Clock-v1.2.0-release.apk) |
 
 ### Productivity (`picxy-productivity`)
-| App | Repository | Status | Latest Release |
+| App | Repository | Version | Download APK |
 | :--- | :--- | :--- | :--- |
-| **PICXY Note** | [fusagein/PICXY-Note](https://github.com/fusagein/PICXY-Note) | Building Next | [Releases](https://github.com/fusagein/PICXY-Note/releases) |
+| **PICXY Note** | [fusagein/PICXY-Note](https://github.com/fusagein/PICXY-Note) | `v1.0.0` | [Release APK](https://github.com/fusagein/PICXY-Note/releases/download/v1.0.0/PICXY-Note-v1.0.0-release.apk) |
 
 ### Media (`picxy-media`)
-| App | Repository | Status | Latest Release |
+| App | Repository | Status | Download APK |
 | :--- | :--- | :--- | :--- |
-| **PICXY Recorder** | `fusagein/PICXY-Recorder` | Planned | — |
+| **PICXY Recorder** | `fusagein/PICXY-Recorder` | Next Up | — |
 | **PICXY Music** | `fusagein/PICXY-Music` | Planned | — |
 | **PICXY Camera** | `fusagein/PICXY-Camera` | Planned | — |
 
 ### System (`picxy-system`)
-| App | Repository | Status | Latest Release |
+| App | Repository | Status | Download APK |
 | :--- | :--- | :--- | :--- |
 | **PICXY Files** | `fusagein/PICXY-Files` | Planned | — |
