@@ -8,6 +8,7 @@ A complete suite of **12 cohesive, 100% native Android applications** built with
 - **Lightweight 60/120fps Spring Animations**
 - **100% English Minimalist UI** — Zero placeholders, full native OS integration
 - **Built, Tested, Linted & Signed 100% on GitHub Actions Runners**
+- **📋 [Master Engineering Audit — Phase 1](PICXY_SUITE_AUDIT.md)** · full per-app audit, P0–P4 priority register & execution plan
 
 ---
 
