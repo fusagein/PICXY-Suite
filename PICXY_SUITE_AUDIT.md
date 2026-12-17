@@ -265,3 +265,28 @@ typography tnum audit on every numeric surface.
 3. Files legacy permissions were already maxSdk-limited (32/29) — remaining work was documentation, done.
 
 **Still open (next phases):** P2 register (rich text decision, Gallery albums/search, Camera capability gating, Messenger MMS/dual-SIM, Keyboard settings pane, global string resources G-2, checksums/AAB G-3) · P3 remainder (README architecture sections G-5, allowBackup policy G-6, dependency-vuln CI step G-7) · P4 (LICENSE after ownership confirmation).
+
+## 8. Phase-2b Execution Log (2026-12-17) — P2 per-app + G-series COMPLETE
+
+- **P2 features shipped:** Gallery albums/search/sort · Converter presets+size
+  estimate · Keyboard settings pane + long-press punctuation · Dialer
+  formatNumber/rationale/favorites/RoleManager · Messenger local unread +
+  conversation delete + dual-SIM · Camera flash gating by `hasFlashUnit()` ·
+  Note duplicate action · Browser private tabs/session restore/find-in-page ·
+  Music exported=true decision documented (README Architecture note).
+- **Versions:** Gallery/Converter/Dialer/Messenger/Browser/Camera/Note →
+  **v1.2.0**; Keyboard → **v1.1.0**; Clock/Recorder/Music/Files unchanged
+  (workflow-hardening only).
+- **G-3** checksums+AAB · **G-5** README sections ×12 · **G-6**
+  allowBackup=false (Gallery, Converter) · **G-7** osv-scanner non-blocking
+  report ×12 — all shipped. **G-2 deferred** with rationale (see final report §3).
+- **Palette correction:** the suite palette actually implemented by the
+  restyle is `#080808 / #151515 / #1B1B1B / #202020 / #555555 / #8C8C8C /
+  #EDEDE8 / #E3E3DC / #F4F4F0` (see any `ui/theme/Theme.kt`); STANDARDS.md and
+  verify_suite.py were aligned to these real values.
+- **CI:** 12/12 green after three fix rounds (hasFlashUnit(),
+  createRequestRoleIntent, runFind ordering, Row import, assertTrue order,
+  formatNumber grouping, finder.find fire-and-forget).
+- **Releases:** all 12 now carry 4 assets (debug APK, release APK, AAB,
+  SHA256SUMS.txt).
+- **Phase 5 verification:** PASS 112/112 (`PHASE5_VERIFICATION.md`).
