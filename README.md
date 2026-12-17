@@ -55,13 +55,13 @@ A complete suite of **12 cohesive, 100% native Android applications** built with
 
 ---
 
-## Upcoming Applications (6 / 6 In Development)
+## New Applications (6 / 6 Live — v1.0.0)
 
 | Category | App | Description | Status |
 | :--- | :--- | :--- | :--- |
-| Media | **PICXY Gallery** | Photo & video gallery | 🔄 Coming Soon |
-| Media | **PICXY Converter** | MP4/MP3 converter · compressor · cutter | 🔄 Coming Soon |
-| Internet | **PICXY Browser** | Browser based on Firefox | 🔄 Coming Soon |
-| Communication | **PICXY Dialer** | Dialer & contacts | 🔄 Coming Soon |
-| Communication | **PICXY Messenger** | Messenger | 🔄 Coming Soon |
-| System | **PICXY Keyboard** | Keyboard | 🔄 Coming Soon |
+| Media | [PICXY Gallery](https://github.com/fusagein/PICXY-Gallery) | Photo & video gallery | ✅ [v1.0.0](https://github.com/fusagein/PICXY-Gallery/releases) |
+| Media | [PICXY Converter](https://github.com/fusagein/PICXY-Converter) | MP4/MP3 converter · compressor · cutter | ✅ [v1.0.0](https://github.com/fusagein/PICXY-Converter/releases) |
+| Internet | [PICXY Browser](https://github.com/fusagein/PICXY-Browser) | Browser based on Firefox | ✅ [v1.0.0](https://github.com/fusagein/PICXY-Browser/releases) |
+| Communication | [PICXY Dialer](https://github.com/fusagein/PICXY-Dialer) | Dialer & contacts | ✅ [v1.0.0](https://github.com/fusagein/PICXY-Dialer/releases) |
+| Communication | [PICXY Messenger](https://github.com/fusagein/PICXY-Messenger) | Messenger | ✅ [v1.0.0](https://github.com/fusagein/PICXY-Messenger/releases) |
+| System | [PICXY Keyboard](https://github.com/fusagein/PICXY-Keyboard) | Keyboard | ✅ [v1.0.0](https://github.com/fusagein/PICXY-Keyboard/releases) |
