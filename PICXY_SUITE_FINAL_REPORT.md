@@ -84,8 +84,8 @@ cross-app verification → this report.
 - README-sync rule: every user-visible change updated the repo README in the
   same commit.
 
-## 7 · Remaining single item
+## 7 · Licensing (Phase 4) — COMPLETE
 
-- **LICENSE (Phase 4)** — awaiting the owner's choice (MIT / Apache-2.0 / GPL).
-  This is the only externally-publishing decision that requires explicit
-  approval.
+- Owner selected **GPL-3.0** (2026-12-17). A full `LICENSE` file
+  (GNU General Public License v3.0) and a README License section were added to
+  all 12 repositories and to the suite hub. No other item remains open.

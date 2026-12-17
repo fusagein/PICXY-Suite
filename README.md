@@ -66,3 +66,7 @@ A complete suite of **12 cohesive, 100% native Android applications** built with
 | Communication | [PICXY Dialer](https://github.com/fusagein/PICXY-Dialer) | Dialer & contacts | ✅ [v1.0.0](https://github.com/fusagein/PICXY-Dialer/releases) |
 | Communication | [PICXY Messenger](https://github.com/fusagein/PICXY-Messenger) | Messenger | ✅ [v1.0.0](https://github.com/fusagein/PICXY-Messenger/releases) |
 | System | [PICXY Keyboard](https://github.com/fusagein/PICXY-Keyboard) | Keyboard | ✅ [v1.0.0](https://github.com/fusagein/PICXY-Keyboard/releases) |
+
+## License
+
+Licensed under the [GNU General Public License v3.0](LICENSE) — see [LICENSE](LICENSE) for the full text.

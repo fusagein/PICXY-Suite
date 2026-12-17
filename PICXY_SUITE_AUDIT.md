@@ -290,3 +290,4 @@ typography tnum audit on every numeric surface.
 - **Releases:** all 12 now carry 4 assets (debug APK, release APK, AAB,
   SHA256SUMS.txt).
 - **Phase 5 verification:** PASS 112/112 (`PHASE5_VERIFICATION.md`).
+- **Phase 4 (license):** owner chose **GPL-3.0**; `LICENSE` + README section shipped to all 12 repos + hub.
