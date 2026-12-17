@@ -36,10 +36,10 @@ sign → release) · one `build.yml` per repo · unique applicationIds (`com.pic
 
 | ID | Sev | Finding | Evidence |
 |---|---|---|---|
-| G-1 | **P1** | **No meaningful tests.** Old 6 ship only `ExampleUnitTest`; new 6 have **zero test sources** — `testDebugUnitTest` is a no-op that reports green without testing anything. §10 forbids claiming unexecuted tests. | `find app/src/test → 0 files (new 6)` |
+| G-1 ✅ DONE | ~~No meaningful tests~~ **CORRECTED:** old 6 already had real tests (`TimeFormattersTest`, `NoteUtilsTest`, `RecorderUtilsTest`, `MusicUtilsTest`, `CameraMathTest`, `FileOperationsTest`); new 6 had zero → now all 12 have executed, assertion-based suites (Phase 2). | CI test tasks green ×12 |
 | G-2 | **P2** | **Hardcoded UI strings.** `strings.xml` contains only `app_name`; `R.string.*` usage = 0 everywhere. §9 requires string resources + localization-ready architecture. | `grep R.string → 0` per app |
 | G-3 | **P2** | **No release checksums / no AAB.** §11 asks for checksum generation and AAB "where applicable"; releases currently ship APK-only, no SHA-256 sidecar. | workflow audit |
-| G-4 | **P3** | **No `CHANGELOG.md` in any repo** (§12). Version bumps are only visible in commit messages. | `ls CHANGELOG.md → missing ×12` |
+| G-4 ✅ DONE | `CHANGELOG.md` added to all 12 repos with version history. | `ls CHANGELOG.md → present ×12` |
 | G-5 | **P3** | **READMEs lack architecture / permissions / testing sections** (§12). Current READMEs are feature + palette tables. | README audit |
 | G-6 | **P3** | **`android:allowBackup="true"` everywhere** without a documented backup policy (§7). Note app DB and Clock prefs would be included in Auto Backup. | manifest audit |
 | G-7 | **P3** | **No dependency vulnerability check** in CI (§10). | workflow audit |
@@ -162,7 +162,7 @@ thread grouping/normalization.
 ### 3.11 PICXY-Files (v1.1.0)
 **Verified implemented:** browse/search, copy/move/rename/delete, built-in viewers (image/text),
 settings, FileProvider (exported=false), SHA-256 presence (3 files), ZIP present (1 file).
-**Gaps vs §6K:** multi-selection depth · ZIP Slip hardening verification · storage analysis ·
+**Gaps vs §6K:** multi-selection depth · ~~ZIP Slip hardening verification~~ (regression test `FileSecurityTest` added — malicious `../../` entry blocked) · storage analysis ·
 recent/favorites · breadcrumbs.
 **Issues:** **P1 — `MANAGE_EXTERNAL_STORAGE` declared** — §6K says do not request unless
 product + distribution justify it; currently the app also holds READ/WRITE (maxSdk verify).
@@ -195,13 +195,13 @@ declared launcher/IME/boot components, no crash-on-rotate patterns visible stati
 ### P1 — Major (functional failures / policy violations)
 | # | Item | App(s) |
 |---|---|---|
-| P1-1 | Meaningful unit tests missing (new 6 have zero sources) | all 12 |
-| P1-2 | Gallery: video playback + pinch-zoom absent | Gallery |
-| P1-3 | Converter: no progress % / no cancellation | Converter |
-| P1-4 | Messenger: no receive listener → no live inbox, no notifications | Messenger |
-| P1-5 | Browser: no tabs/history/bookmarks (core browser features) | Browser |
-| P1-6 | Files: `MANAGE_EXTERNAL_STORAGE` least-privilege violation | Files |
-| P1-7 | Note: crash-safe persistence (atomic write) + data-loss tests | Note |
+| P1-1 ✅ DONE | Unit tests: all 12 apps now have real, executed test suites | all 12 |
+| P1-2 ✅ DONE | Gallery: inline video playback + pinch-zoom + full-res decode shipped (v1.1.0) | Gallery |
+| P1-3 ✅ DONE | Converter: live progress % + safe cancellation on cut/compress/extract (v1.1.0) | Converter |
+| P1-4 ✅ DONE | Messenger: SMS_RECEIVED listener + thread notifications + multipart send (v1.1.0) | Messenger |
+| P1-5 ✅ DONE | Browser: multi-tab sessions + history + bookmarks + back-gesture layers (v1.1.0) | Browser |
+| P1-6 ✅ RESOLVED | Files: legacy perms already maxSdk-tight; MANAGE justified in README (file-manager core) + ZIP-Slip regression test | Files |
+| P1-7 ✅ RESOLVED | Note: audit correction — persistence is SQLite (`NoteDatabase`, transactional upserts), not raw JSON; round-trip tests exist | Note |
 
 ### P2 — Important (missing functionality / stability)
 Gallery albums/search/sort · Converter quality presets + size estimate · Dialer rationale +
@@ -239,3 +239,29 @@ typography tnum audit on every numeric surface.
 - Anything requiring a device is marked `UNVERIFIED ON DEVICE` — never claimed as passed.
 - No shared library is introduced for its own sake; per-app `PicxyColors` duplication is
   intentional (independent products, §3).
+
+
+---
+
+## 7. Phase 2 Execution Log (2026-12-17) — COMPLETE
+
+**Outcome: 12/12 GitHub Actions green · 5 new `v1.1.0` releases published · all P1 items closed.**
+
+| Batch | What shipped | Evidence |
+|---|---|---|
+| P1-1 tests | New suites for the 6 new apps: `GalleryLogicTest`, `ConverterLogicTest`, `BrowserLogicTest`, `DialerLogicTest`, `MessengerLogicTest`, `KeyboardLogicTest` + `FileSecurityTest` (ZIP-Slip) added to Files; old 6 suites re-verified | CI `testDebugUnitTest` green ×12 |
+| P1-3 Converter | `ConverterLogic` + live progress on all 3 ops + `Cancel` with safe codec/muxer teardown + toast/status honesty | release **v1.1.0** |
+| P1-4 Messenger | `SmsReceiver` (multipart-joined) → high-priority channel notification → opens exact thread via `EXTRA_THREAD_ADDR`; multipart `sendMultipartTextMessage`; POST_NOTIFICATIONS flow (33+); `MessengerLogic` grouping | release **v1.1.0** |
+| P1-2 Gallery | Pinch-zoom 1x–5x (proven `detectTransformGestures` pattern), full-res decode via `computeInSampleSize` (2048 cap), inline looping video (`VideoView`) with play/pause | release **v1.1.0** |
+| P1-5 Browser | `BrowserTab` (session-per-tab), glass tab strip, `BrowserStore` atomic JSON (history cap 500 + dedupe, bookmarks), History/Bookmarks overlays, layered BackHandler, star toggle | release **v1.1.0** |
+| Dialer bonus | Instant contact search (`DialerLogic.matchesQuery`) + `DialerLogicTest` | release **v1.1.0** |
+| P1-6 / P1-7 | Files: justification documented + ZIP-Slip test; Note: persistence re-audited as SQLite (correction above) | README + tests |
+| P3 G-4 | `CHANGELOG.md` ×12 | repos |
+| Refactors | `KeyboardLogic`, `DialerLogic`, `MessengerLogic`, `GalleryLogic`, `ConverterLogic`, `BrowserLogic` extracted as pure, JVM-tested units | CI |
+
+**Corrections to Phase 1 findings (honesty log):**
+1. Old 6 apps DID have real unit tests (audit misread file counts) — G-1/P1-1 scoped to new 6 only.
+2. Note persistence is SQLite (`SQLiteOpenHelper`), not JSON files — P1-7 downgraded to audit-correction.
+3. Files legacy permissions were already maxSdk-limited (32/29) — remaining work was documentation, done.
+
+**Still open (next phases):** P2 register (rich text decision, Gallery albums/search, Camera capability gating, Messenger MMS/dual-SIM, Keyboard settings pane, global string resources G-2, checksums/AAB G-3) · P3 remainder (README architecture sections G-5, allowBackup policy G-6, dependency-vuln CI step G-7) · P4 (LICENSE after ownership confirmation).
