@@ -89,3 +89,44 @@ cross-app verification → this report.
 - Owner selected **GPL-3.0** (2026-12-17). A full `LICENSE` file
   (GNU General Public License v3.0) and a README License section were added to
   all 12 repositories and to the suite hub. No other item remains open.
+
+## 8 · Liquid Glass redesign (all 12 apps)
+
+Suite-wide system on **`io.github.kyant0:backdrop:1.0.0`** (locked): per-app
+`ui/theme/{PicxyColors,PicxyTypography,PicxyShapes,PicxyDimensions,PicxyMotion}`
++ `ui/glass/PicxyGlass.kt` (16 components incl. `GlassSurface`, `GlassButton`
+variants, `GlassIconButton`, `GlassToggle` (haptic), `GlassChip`,
+`GlassProgress`, `GlassToolbar`, `GlassTabBar`/`GlassTab`, `GlassDialog`,
+`glassSheet`, `GlassScrim`). Every glass component draws a **real backdrop**
+(`rememberLayerBackdrop` host → `drawBackdrop { vibrancy + blur + lens }`) with
+a **functional opaque fallback** when no host is present. CI (the only build
+environment) runs assembleDebug/Release + unit tests + Android lint per app.
+
+| App | Version | Screens migrated | Backdrop host | Perf rules | CI build/test/lint | Notes |
+|---|---|---|---|---|---|---|
+| Gallery | 1.3.0 | Sort/album chips → `GlassChip` | activity-level host | no blur over photos ✓ | ✅ green | immersive identity |
+| Converter | 1.3.0 | Preset chips, buttons | activity-level host | solid result surface | ✅ green | technical identity |
+| Dialer | 1.3.0 | Bottom nav → `GlassTabBar`, rationale → `GlassDialog`, role chip → `GlassChip` | existing backdrop var + `ProvideGlassBackdrop` | keypad solid ✓ | ✅ green | tactile identity |
+| Messenger | 1.3.0 | Delete dialog, SIM chips, send button | activity-level host | bubbles solid ✓ | ✅ green | readable-bubbles identity |
+| Browser | 1.3.0 | Address-bar chips/controls → `GlassChip`/glass chrome | activity-level host | GeckoView untouched ✓ | ⚠️ pending¹ | Safari-like; no WebView/fake tabs |
+| Keyboard | 1.2.0 | Toggle → `GlassToggle`, height chips, enable button | activity-level host | opaque keycaps, no per-key backdrop ✓ | ✅ green | performance-first identity |
+| Clock | 1.4.0 | `MinimalToggle` → `GlassToggle` (haptics preserved) | n/a (solid app) | hairline luxury ✓ | ✅ green | MonoColors alias kept |
+| Recorder | 1.2.0 | Glass system + dialogs | existing screen backdrop | waveform not blurred ✓ | ✅ green | studio identity |
+| Music | 1.2.0 | `MusicToggle` → `GlassToggle` (haptic pref bridged) | existing backdrop-wired controls | solid player surfaces ✓ | ✅ green² | premium-audio identity |
+| Camera | 1.2.0 | Glass chrome available; controls solid | **none by design** | no blur over preview; shutter solid/fast ✓ | ✅ green | pro identity |
+| Files | 1.2.0 | Glass toolbar/dialogs available | existing screen backdrop | dense rows solid ✓ | ✅ green | finder-like identity |
+| Note | 1.3.0 | Glass toolbar/chips/dialogs available | existing screen backdrop | editorial solid sheets ✓ | ✅ green | type-led identity |
+
+¹ **PICXY-Browser is the suite's only _private_ repository**; its GitHub Actions
+jobs fail at runner startup (0 steps, no logs) while all 11 public repos build
+green — an account/visibility Actions-billing condition, not a code failure
+(workflow validated; identical structure to green repos). Resolution options:
+make the repo public (user decision) or enable private-repo Actions minutes,
+then re-run.
+
+² Music CI green on final push (wave status verified 2026-12-19).
+
+Design rules enforced suite-wide (see `STANDARDS.md` §9): no blur over
+LazyColumn content / waveforms / previews / keycaps / keypad / bubbles; every
+control ≥48dp with TalkBack roles; springs + reduced-motion; palette/Inter/
+Tabler untouched; no architecture, permission, or service changes.

@@ -96,3 +96,87 @@ Rules:
 - No "military-grade", "unhackable", or anonymity claims anywhere.
 - Degraded paths (no flash unit, denied permission, missing provider) are
   handled explicitly — never faked with decorative controls.
+
+## 9 · Liquid Glass design system (Backdrop + shared components)
+
+Every app renders its UI through the shared **Liquid Glass** system built on
+[Kyant0/AndroidLiquidGlass `backdrop` 1.0.0](https://github.com/Kyant0/AndroidLiquidGlass)
+(`io.github.kyant0:backdrop:1.0.0` — **version locked suite-wide**; no 2.x APIs).
+
+### Files (identical structure in all 12 apps)
+
+| Path | Contents |
+|---|---|
+| `app/src/main/java/<pkg>/ui/theme/PicxyColors.kt` | Monochrome palette (§2) — **the only color source** |
+| `…/ui/theme/PicxyTypography.kt` | Inter only, fixed type scale |
+| `…/ui/theme/PicxyShapes.kt` | Shared shape tokens (XS pill → XL 28dp) |
+| `…/ui/theme/PicxyDimensions.kt` | Spacing/radius/hairline elevation tokens |
+| `…/ui/theme/PicxyMotion.kt` | Spring specs + reduced-motion flag (`LocalReducedMotion`) |
+| `…/ui/glass/PicxyGlass.kt` | The component set below (single source, template-generated) |
+
+### Component set (`ui/glass/PicxyGlass.kt`)
+
+`GlassSurface`, `SolidSurface`, `GlassButton` (+ `Primary`/`Secondary`/`Ghost`/
+`Destructive` variants), `GlassIconButton`, `GlassToggle` (haptic,
+`hapticsEnabled` flag), `GlassChip` (selected), `GlassProgress` (determinate),
+`GlassToolbar`, `GlassTabBar` + `GlassTab`, `GlassDialog`, `glassSheet` (bottom
+sheet), `GlassScrim`, plus backdrop plumbing
+(`LocalPicxyBackdrop` / `ProvideGlassBackdrop`).
+
+### Backdrop rules (real rendering — no fakes)
+
+- **One backdrop host per activity**: `rememberLayerBackdrop { drawRect(bg);
+  drawContent() }` hoisted to a composition-local, applied with
+  `.layerBackdrop(v)` on the root container, provided via `ProvideGlassBackdrop`.
+- Every glass component calls the real
+  `Modifier.drawBackdrop(backdrop, shape = { clip }, effects = { vibrancy();
+  blur(r); lens(...) }, onDrawSurface = …)` — **no static translucency, no
+  generic `graphicsLayer` blur, no decorative rectangles**.
+- **Mandatory fallback**: when `LocalPicxyBackdrop.current == null`, glass
+  components render an opaque elevated surface + hairline border — the control
+  stays fully functional (never invisible, never fake).
+- Camera and Gallery never blur over their preview/photo content — those apps
+  keep solid chrome by design (identity table, §9.4).
+
+### 9.4 Per-app identities (locked)
+
+| App | Identity | Notes |
+|---|---|---|
+| Clock | Luxury-minimal | Hairline elegance, generous space |
+| Note | Editorial | Type-led hierarchy |
+| Recorder | Studio | Dense meter/transport controls |
+| Music | Premium audio | Rich glass, backdrop-wired controls |
+| Camera | Pro | **No blur over preview**; shutter fast; solid controls |
+| Gallery | Immersive | **No blur over photos**; chrome glass only |
+| Converter | Technical | Precise, compact readouts |
+| Browser | Safari-like | GeckoView untouched; address bar glass |
+| Dialer | Tactile keypad | Keypad keys stay solid (legibility), chrome glass |
+| Messenger | Readable bubbles | Bubbles solid, chrome/sheets glass |
+| Files | Finder-like | **Dense lists solid**; toolbar/overlays glass |
+| Keyboard | Performance-first | **Opaque keycaps, no per-key backdrop** |
+
+### Motion
+
+- Springs: `PicxyMotion.{pressSpring, toggleSpring/toggleThumbSpring,
+  spring, sheetSpring, dialogSpring}` — all `spring<Float/Dp>` with
+  bouncy/medium damping; **no tween hard-cuts on controls**.
+- Reduced motion: honor `LocalReducedMotion` (system `Animator duration scale`
+  = 0) — swap springs for instant state changes.
+- Sheets/dialogs: scale-in + scrim fade via `glassSheet` / `GlassDialog`.
+
+### Accessibility & performance
+
+- All interactive glass ≥ 48dp touch target; visible `Role` + optional
+  `contentDescription` (e.g. `GlassToggle` role=Switch).
+- TalkBack: semantics provided by underlying Material roles; dialogs use real
+  `Dialog` windows.
+- Insets: hosts use existing edge-to-edge + `WindowInsets` padding (unchanged).
+- **Never** place backdrop blur over `LazyColumn`/`LazyRow` content, waveform
+  surfaces, or the camera/photo preview — use `SolidSurface` or plain
+  backgrounds there (Files rows, Keyboard keycaps, Dialer keypad, bubbles).
+
+### Quality gates
+
+CI (the only build environment) compiles the glass system, runs unit tests and
+Android lint for every app on every push; a regression in any glass file fails
+the app's workflow.
