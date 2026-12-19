@@ -117,12 +117,13 @@ environment) runs assembleDebug/Release + unit tests + Android lint per app.
 | Files | 1.2.0 | Glass toolbar/dialogs available | existing screen backdrop | dense rows solid ✓ | ✅ green | finder-like identity |
 | Note | 1.3.0 | Glass toolbar/chips/dialogs available | existing screen backdrop | editorial solid sheets ✓ | ✅ green | type-led identity |
 
-¹ **PICXY-Browser is the suite's only _private_ repository**; its GitHub Actions
-jobs fail at runner startup (0 steps, no logs) while all 11 public repos build
-green — an account/visibility Actions-billing condition, not a code failure
-(workflow validated; identical structure to green repos). Resolution options:
-make the repo public (user decision) or enable private-repo Actions minutes,
-then re-run.
+¹ **RESOLVED 2026-12-19**: PICXY-Browser was the suite's only _private_
+repository and its Actions jobs failed at runner startup (0 steps, no runner,
+no logs) while all 11 public repos built green — a visibility/billing condition
+for private-repo Actions, not a code failure (workflow validated; identical
+structure to green repos). After the owner made the repo public, the re-run
+passed **21/21 steps**: unit tests ✅, Android lint ✅, debug+release build ✅,
+release v1.3.0 published ✅. **Suite CI status: 12/12 green.**
 
 ² Music CI green on final push (wave status verified 2026-12-19).
 
